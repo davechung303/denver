@@ -184,7 +184,7 @@ export default async function HotelsNearBotanicGardensPage() {
           <Link href="/denver/capitol-hill" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Capitol Hill guide</Link>
           <Link href="/denver/capitol-hill/restaurants" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Cap Hill restaurants</Link>
           <Link href="/hotels/near-cherry-creek" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Hotels in Cherry Creek</Link>
-          <Link href="/hotels/near-city-park" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Hotels near City Park</Link>
+          <Link href="/hotels/near-denver-zoo" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Hotels near the Zoo &amp; City Park</Link>
         </div>
       </section>
 
@@ -210,8 +210,8 @@ export default async function HotelsNearBotanicGardensPage() {
           <Link href="/hotels/near-cherry-creek" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
             Hotels near Cherry Creek &rarr;
           </Link>
-          <Link href="/hotels/near-city-park" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
-            Hotels near City Park &rarr;
+          <Link href="/hotels/near-denver-zoo" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
+            Hotels near the Zoo &amp; City Park &rarr;
           </Link>
           <Link href="/hotels/near-red-rocks" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
             Hotels near Red Rocks &rarr;

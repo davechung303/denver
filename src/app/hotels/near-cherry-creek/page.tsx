@@ -217,8 +217,8 @@ export default async function HotelsNearCherryCreekPage() {
           <Link href="/hotels/near-botanic-gardens" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
             Hotels near Botanic Gardens &rarr;
           </Link>
-          <Link href="/hotels/near-city-park" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
-            Hotels near City Park &rarr;
+          <Link href="/hotels/near-denver-zoo" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
+            Hotels near the Zoo &amp; City Park &rarr;
           </Link>
           <Link href="/denver/cherry-creek/hotels" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
             All Cherry Creek hotels &rarr;

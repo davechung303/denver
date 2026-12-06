@@ -361,7 +361,7 @@ export default async function WhereToStayPage() {
             ["/hotels/near-mission-ballroom", "Mission Ballroom"],
             ["/hotels/near-fiddlers-green", "Fiddler's Green"],
             ["/hotels/near-convention-center", "Convention Center"],
-            ["/hotels/near-city-park", "City Park & Zoo"],
+            ["/hotels/near-denver-zoo", "Denver Zoo & City Park"],
             ["/hotels/near-botanic-gardens", "Botanic Gardens"],
             ["/hotels/near-cherry-creek", "Cherry Creek"]
           ] as const).map(([href, label]) => (
@@ -588,13 +588,14 @@ export default async function WhereToStayPage() {
           {[
             { href: "/hotels/near-red-rocks", label: "Red Rocks Amphitheatre" },
             { href: "/hotels/near-empower-field", label: "Empower Field at Mile High" },
+            { href: "/hotels/near-union-station", label: "Union Station" },
             { href: "/hotels/near-coors-field", label: "Coors Field" },
             { href: "/hotels/near-ball-arena", label: "Ball Arena" },
             { href: "/hotels/near-mission-ballroom", label: "Mission Ballroom" },
             { href: "/hotels/near-fiddlers-green", label: "Fiddler's Green" },
             { href: "/hotels/near-convention-center", label: "Convention Center" },
             { href: "/hotels/near-denver-airport", label: "Denver Airport (DEN)" },
-            { href: "/hotels/near-city-park", label: "City Park & Denver Zoo" },
+            { href: "/hotels/near-denver-zoo", label: "Denver Zoo & City Park" },
             { href: "/hotels/near-botanic-gardens", label: "Botanic Gardens" },
             { href: "/hotels/near-cherry-creek", label: "Cherry Creek North" },
             { href: "/hotels/best-value-denver", label: "Best Value Hotels (4.3+ rating)" },

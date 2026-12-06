@@ -8,9 +8,10 @@ import { COMPARISONS } from "@/lib/stayComparisons";
 // changed has to be revalidated explicitly or it keeps serving the old build.
 const HOTEL_PAGES = [
   "great-american-beer-festival", "best-value-denver", "near-anschutz", "near-ball-arena", "near-botanic-gardens",
-  "near-cherry-creek", "near-city-park", "near-convention-center", "near-coors-field",
+  "near-cherry-creek", "near-convention-center", "near-coors-field",
   "near-denver-airport", "near-denver-zoo", "near-elitch-gardens", "near-empower-field",
-  "near-fiddlers-green", "near-mission-ballroom", "near-national-western", "near-red-rocks",
+  "near-fiddlers-green", "near-mission-ballroom", "near-national-western", "near-red-rocks", "near-union-station",
+  "hilton-denver", "marriott-denver", "hyatt-denver", "denver-airport-park-and-fly",
 ];
 const EVENT_PAGES = [
   "ball-arena", "coors-field", "dicks-sporting-goods-park", "empower-field",

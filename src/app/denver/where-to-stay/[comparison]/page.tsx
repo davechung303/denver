@@ -127,6 +127,13 @@ export default async function ComparisonPage({
             {c.verdict}
           </p>
         </div>
+        <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+          Weighing other neighborhoods too? Our guide to{" "}
+          <Link href="/denver/where-to-stay" className="text-denver-amber hover:underline font-medium">
+            where to stay in Denver
+          </Link>{" "}
+          compares all ten, including who each one is wrong for.
+        </p>
       </section>
 
       {/* Who each one is for. */}
@@ -279,7 +286,7 @@ export default async function ComparisonPage({
         <p className="mt-6 text-sm text-slate-500 dark:text-slate-400">
           Still deciding?{" "}
           <Link href="/denver/where-to-stay" className="text-denver-amber hover:underline font-medium">
-            The full where-to-stay guide
+            Where to stay in Denver: the full guide
           </Link>{" "}
           covers all ten Denver neighborhoods, including who each one is wrong for.
         </p>

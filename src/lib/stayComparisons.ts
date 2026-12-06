@@ -138,6 +138,7 @@ export const COMPARISONS: Comparison[] = [
       { href: "/denver/downtown/hotels", label: "Downtown hotels" },
       { href: "/denver/hotel-costs", label: "What a Denver hotel actually costs" },
       { href: "/hotels/near-convention-center", label: "Staying for a Convention Center conference" },
+      { href: "/denver/mountain-view-hotels", label: "Which Denver hotels actually sell a mountain-view room" },
     ],
     updated: "2026-08-29",
   },
@@ -231,6 +232,7 @@ export const COMPARISONS: Comparison[] = [
     ],
     links: [
       { href: "/denver/where-to-stay#lodo", label: "The full LoDo and Union Station write-up" },
+      { href: "/hotels/near-union-station", label: "Hotels near Union Station, walk-timed" },
       { href: "/denver/where-to-stay#rino", label: "The full RiNo write-up" },
       { href: "/hotels/near-coors-field", label: "Routed walk times to Coors Field" },
       { href: "/hotels/near-mission-ballroom", label: "Staying for a Mission Ballroom show" },
