@@ -10,12 +10,12 @@ import { fitTitle, fitDescription } from "@/lib/seo";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: fitTitle("Where to Stay for a Colorado Convention Center Conference"),
+  title: fitTitle("Hotels Near Colorado Convention Center: Walkable Picks"),
   description:
     fitDescription("41 Denver hotels routed on foot to the Colorado Convention Center: 25 are under 0.75 miles, the nearest 130 yards. Plus which are actually worth booking."),
   alternates: { canonical: "https://davelovesdenver.com/hotels/near-convention-center" },
   openGraph: {
-    title: "Where to Stay for a Convention Center Conference",
+    title: "Hotels Near the Colorado Convention Center",
     description: "Walkable downtown Denver hotels for conventions and conferences at the Colorado Convention Center.",
     url: "https://davelovesdenver.com/hotels/near-convention-center",
   },
@@ -75,13 +75,13 @@ export default async function HotelsNearConventionCenterPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://davelovesdenver.com" },
-          { "@type": "ListItem", position: 2, name: "Where to Stay for a Convention Center Conference", item: "https://davelovesdenver.com/hotels/near-convention-center" },
+          { "@type": "ListItem", position: 2, name: "Hotels Near the Colorado Convention Center", item: "https://davelovesdenver.com/hotels/near-convention-center" },
         ]},
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({
           "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a },
         }))},
         { "@context": "https://schema.org", "@type": "WebPage",
-          name: "Where to Stay for a Convention Center Conference",
+          name: "Hotels Near the Colorado Convention Center",
           description: "The local's guide to hotels near the Colorado Convention Center in downtown Denver — the connected Hyatt Regency, Marriott-family options, plus the best luxury, budget, and walkable picks for conferences.",
           url: "https://davelovesdenver.com/hotels/near-convention-center",
           speakableSpecification: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
@@ -98,10 +98,10 @@ export default async function HotelsNearConventionCenterPage() {
           <nav className="flex items-center gap-2 text-sm text-white/50 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white/80">Where to Stay for a Convention Center Conference</span>
+            <span className="text-white/80">Hotels Near the Colorado Convention Center</span>
           </nav>
           <p className="text-denver-amber text-sm font-semibold uppercase tracking-widest mb-3">Downtown Denver</p>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Where to Stay for a Convention Center Conference</h1>
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Hotels Near the Colorado Convention Center</h1>
           <p className="mt-4 text-lg text-white/70 max-w-2xl" data-speakable>
             The Colorado Convention Center is right in the heart of downtown Denver, surrounded by good hotels and an easy walk to Larimer Square, the Golden Triangle museums, and everything LoDo has to offer.
           </p>

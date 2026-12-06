@@ -168,8 +168,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const isHotelPage = cSlug === "hotels";
   // Lead with the name; add context only while it still fits in ~60 chars.
+  // Skip the city tag when the hotel name already says "Denver" (e.g. "Hilton Denver City Center").
+  const cityTag = /\bdenver\b/i.test(place.name) ? "" : " Denver";
   const rawTitle = isHotelPage
-    ? [`${place.name} Denver — Rates, Reviews & Map`, `${place.name} — Rates & Reviews`, place.name]
+    ? [`${place.name}${cityTag} — Rates, Reviews & Map`, `${place.name} — Rates & Reviews`, place.name]
     : [`${place.name} — ${n.name}, Denver`, `${place.name}, Denver`, place.name];
   const titleText = rawTitle.find((t) => t.length <= 60) ?? place.name;
   const ratingLine = place.rating

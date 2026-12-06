@@ -14,12 +14,12 @@ import { fitTitle, fitDescription } from "@/lib/seo";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: fitTitle("Where to Stay for a Broncos Game — Hotels Near Empower Field"),
+  title: fitTitle("Hotels Near Empower Field: Walk Times for Broncos Games"),
   description:
     fitDescription("Routed walking distances from 41 hotels to Empower Field. Almost nothing downtown is a real walk — what's close, what needs wheels, what needs a car."),
   alternates: { canonical: "https://davelovesdenver.com/hotels/near-empower-field" },
   openGraph: {
-    title: "Where to Stay for a Broncos Game at Empower Field",
+    title: "Hotels Near Empower Field for a Broncos Game",
     description: "Routed walking distances to Empower Field from 41 Denver hotels, plus where to actually stay for a Broncos game.",
     url: "https://davelovesdenver.com/hotels/near-empower-field",
   },
@@ -75,13 +75,13 @@ export default async function HotelsNearEmpowerFieldPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://davelovesdenver.com" },
-          { "@type": "ListItem", position: 2, name: "Where to Stay for a Broncos Game at Empower Field", item: "https://davelovesdenver.com/hotels/near-empower-field" },
+          { "@type": "ListItem", position: 2, name: "Hotels Near Empower Field for a Broncos Game", item: "https://davelovesdenver.com/hotels/near-empower-field" },
         ]},
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({
           "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a },
         }))},
         { "@context": "https://schema.org", "@type": "WebPage",
-          name: "Where to Stay for a Broncos Game at Empower Field",
+          name: "Hotels Near Empower Field for a Broncos Game",
           description: "Hotels near Empower Field at Mile High with routed walking distances — what is actually close and what is a ride, for Broncos games and concerts.",
           url: "https://davelovesdenver.com/hotels/near-empower-field",
           speakableSpecification: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
@@ -98,10 +98,10 @@ export default async function HotelsNearEmpowerFieldPage() {
           <nav className="flex items-center gap-2 text-sm text-white/50 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white/80">Where to Stay for a Broncos Game at Empower Field</span>
+            <span className="text-white/80">Hotels Near Empower Field for a Broncos Game</span>
           </nav>
           <p className="text-denver-amber text-sm font-semibold uppercase tracking-widest mb-3">Denver, Colorado</p>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Where to Stay for a Broncos Game at Empower Field</h1>
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Hotels Near Empower Field for a Broncos Game</h1>
           <p className="mt-4 text-lg text-white/70 max-w-2xl" data-speakable>
             Mile High is one of the best football environments in the NFL. Whether you&apos;re here for the Broncos, a stadium concert, or just want to say you&apos;ve been — here&apos;s where to stay.
           </p>
