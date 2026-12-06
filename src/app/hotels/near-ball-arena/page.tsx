@@ -13,12 +13,12 @@ import { fitTitle, fitDescription } from "@/lib/seo";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: fitTitle("Where to Stay for a Nuggets or Avalanche Game — Ball Arena"),
+  title: fitTitle("Hotels Near Ball Arena: Nuggets & Avalanche Walk Times"),
   description:
     fitDescription("Routed walk times from 29 downtown hotels to Ball Arena — real sidewalks, not straight lines. Which are genuinely walkable for a Nuggets or Avs game."),
   alternates: { canonical: "https://davelovesdenver.com/hotels/near-ball-arena" },
   openGraph: {
-    title: "Where to Stay for a Nuggets or Avalanche Game at Ball Arena",
+    title: "Hotels Near Ball Arena for a Nuggets or Avalanche Game",
     description: "Real routed walk times from 29 downtown Denver hotels to Ball Arena — not straight-line guesses.",
     url: "https://davelovesdenver.com/hotels/near-ball-arena",
   },
@@ -79,13 +79,13 @@ export default async function HotelsNearBallArenaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://davelovesdenver.com" },
-          { "@type": "ListItem", position: 2, name: "Where to Stay for a Nuggets or Avalanche Game at Ball Arena", item: "https://davelovesdenver.com/hotels/near-ball-arena" },
+          { "@type": "ListItem", position: 2, name: "Hotels Near Ball Arena for a Nuggets or Avalanche Game", item: "https://davelovesdenver.com/hotels/near-ball-arena" },
         ]},
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({
           "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a },
         }))},
         { "@context": "https://schema.org", "@type": "WebPage",
-          name: "Where to Stay for a Nuggets or Avalanche Game at Ball Arena",
+          name: "Hotels Near Ball Arena for a Nuggets or Avalanche Game",
           description: "The best hotels near Ball Arena in Denver — walking distance options for Nuggets games, Avalanche games, and concerts. LoDo and Jefferson Park picks from a local.",
           url: "https://davelovesdenver.com/hotels/near-ball-arena",
           speakableSpecification: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
@@ -102,10 +102,10 @@ export default async function HotelsNearBallArenaPage() {
           <nav className="flex items-center gap-2 text-sm text-white/50 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white/80">Where to Stay for a Nuggets or Avalanche Game at Ball Arena</span>
+            <span className="text-white/80">Hotels Near Ball Arena for a Nuggets or Avalanche Game</span>
           </nav>
           <p className="text-denver-amber text-sm font-semibold uppercase tracking-widest mb-3">LoDo & Jefferson Park, Denver</p>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Where to Stay for a Nuggets or Avalanche Game at Ball Arena</h1>
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Hotels Near Ball Arena for a Nuggets or Avalanche Game</h1>
           <p className="mt-4 text-lg text-white/70 max-w-2xl" data-speakable>
             Nuggets game. Avalanche game. Concert night. The best places to stay so you can walk in and walk back — no Uber surge, no parking headache.
           </p>
