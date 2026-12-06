@@ -233,7 +233,9 @@ export default async function BrandHubPage({ brand }: { brand: BrandKey }) {
               </thead>
               <tbody>
                 {hotels.map(({ p, sub }) => {
-                  const near = p.lat != null && p.lng != null ? nearestVenues(p.lat, p.lng, 1)[0] : undefined;
+                  // Only name a venue guide that's genuinely close; a Lakewood hotel isn't "handy for a Broncos game".
+                  const nearest = p.lat != null && p.lng != null ? nearestVenues(p.lat, p.lng, 1)[0] : undefined;
+                  const near = nearest && miles(p.lat as number, p.lng as number, nearest.lat, nearest.lng) <= 3 ? nearest : undefined;
                   return (
                     <tr key={p.slug} className="border-b border-slate-100 dark:border-slate-800/60">
                       <td className="py-2 pr-4">
