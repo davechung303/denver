@@ -16,7 +16,14 @@ import BookYourTripCard from "@/components/BookYourTripCard";
 import ExperiencesStrip from "@/components/ExperiencesStrip";
 import { experiencesTermFor } from "@/lib/experienceTerms";
 import { nearestVenues } from "@/lib/venueProximity";
+import { GUIDES } from "@/lib/guides";
+import { BRAND_HUBS, subBrandOf } from "@/lib/brandHubs";
 import { seoMeta } from "@/lib/seo";
+
+// Hotels featured in the mountain-view guide link back to it from their detail page.
+const MOUNTAIN_VIEW_SLUGS = new Set(
+  GUIDES["mountain-view-hotels"].sections.flatMap((s) => s.spotlight?.slugs ?? []),
+);
 
 export const revalidate = 86400; // ISR: revalidate daily — picks up fresh photo names after monthly refresh
 export const dynamicParams = true; // generate on-demand for any slug not pre-built
@@ -717,6 +724,19 @@ export default async function BusinessPage({ params }: Props) {
                   <Link href="/denver/airport-train" className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-medium rounded-sm transition-colors">
                     Getting in from DEN &rarr;
                   </Link>
+                  {Object.values(BRAND_HUBS)
+                    .filter((hub) => subBrandOf(hub, place.name))
+                    .slice(0, 1)
+                    .map((hub) => (
+                      <Link key={hub.slug} href={`/hotels/${hub.slug}`} className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-medium rounded-sm transition-colors">
+                        Every {hub.brand} in Denver{" "}&rarr;
+                      </Link>
+                    ))}
+                  {MOUNTAIN_VIEW_SLUGS.has(place.slug) && (
+                    <Link href="/denver/mountain-view-hotels" className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-medium rounded-sm transition-colors">
+                      Denver hotels with mountain views{" "}&rarr;
+                    </Link>
+                  )}
                   {nearestVenues(place.lat, place.lng, 2).map((v) => (
                     <Link key={v.href} href={v.href} className="inline-flex items-center gap-1.5 px-4 py-2 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-medium rounded-sm transition-colors">
                       Staying for {v.label}{" "}&rarr;

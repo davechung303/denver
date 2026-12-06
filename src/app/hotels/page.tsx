@@ -33,6 +33,7 @@ const GROUPS: Group[] = [
       { href: "/hotels/denver-march-powwow", name: "Denver March Powwow", blurb: "Same campus as the Stock Show. The 2027 dates aren't out yet.", nb: "five-points" },
       { href: "/hotels/denver-st-patricks-day-parade", name: "Denver St. Patrick's Day Parade", blurb: "Step off is 19th & Wynkoop. LoDo hotels are on the route.", nb: "lodo" },
       { href: "/hotels/denver-pridefest", name: "Denver PrideFest", blurb: "It left Civic Center Park. The festival is on 16th Street now.", nb: "downtown" },
+      { href: "/hotels/near-union-station", name: "Union Station", blurb: "The airport train from the door — walk-timed.", nb: "lodo" },
       { href: "/hotels/near-coors-field", name: "Coors Field", blurb: "Rockies games — walkable LoDo hotels.", nb: "lodo" },
       { href: "/hotels/near-ball-arena", name: "Ball Arena", blurb: "Nuggets, Avalanche & concerts.", nb: "lodo" },
       { href: "/hotels/near-empower-field", name: "Empower Field at Mile High", blurb: "Broncos games & stadium shows.", nb: "jefferson-park" },
@@ -48,10 +49,18 @@ const GROUPS: Group[] = [
     ],
   },
   {
+    title: "By Hotel Brand",
+    venues: [
+      { href: "/hotels/denver-airport-park-and-fly", name: "DIA Park-and-Fly Hotels", blurb: "Leave the car while you fly — and when DEN's lots are cheaper.", nb: "airport" },
+      { href: "/hotels/hilton-denver", name: "Hilton Hotels in Denver", blurb: "Every Hilton-family hotel, and when to book direct.", nb: "downtown" },
+      { href: "/hotels/marriott-denver", name: "Marriott Hotels in Denver", blurb: "Bonvoy brands compared, Courtyard to Westin.", nb: "downtown" },
+      { href: "/hotels/hyatt-denver", name: "Hyatt Hotels in Denver", blurb: "Grand Hyatt, Hyatt Regency, Thompson and the rest.", nb: "downtown" },
+    ],
+  },
+  {
     title: "Attractions & Family",
     venues: [
-      { href: "/hotels/near-denver-zoo", name: "Denver Zoo", blurb: "City Park — family-friendly Uptown stays.", nb: "uptown" },
-      { href: "/hotels/near-city-park", name: "City Park", blurb: "Zoo, museum & Jazz in the Park.", nb: "uptown" },
+      { href: "/hotels/near-denver-zoo", name: "Denver Zoo & City Park", blurb: "Zoo, museum & Jazz in the Park — Uptown stays.", nb: "uptown" },
       { href: "/hotels/near-botanic-gardens", name: "Denver Botanic Gardens", blurb: "Cap Hill & Cherry Creek options.", nb: "capitol-hill" },
       { href: "/hotels/near-elitch-gardens", name: "Elitch Gardens", blurb: "Theme-park stays with a pool.", nb: "jefferson-park" },
     ],

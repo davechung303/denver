@@ -319,7 +319,7 @@ export const EVENT_GUIDES: EventGuide[] = [
       { href: "/denver/where-to-stay#uptown", label: "The Uptown write-up" },
       { href: "/denver/where-to-stay#capitol-hill", label: "The Capitol Hill write-up" },
       { href: "/denver/altitude", label: "What's actually true about Denver's altitude" },
-      { href: "/hotels/near-city-park", label: "Hotels near City Park" },
+      { href: "/hotels/near-denver-zoo", label: "Hotels near the Denver Zoo & City Park" },
       { href: "/denver/where-to-stay", label: "Where to stay in Denver: the full guide" },
     ],
     updated: "2026-08-29",

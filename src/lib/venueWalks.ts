@@ -24,6 +24,16 @@
 
 /** Metres, routed on foot. Keyed by venue guide href, then hotel slug. */
 export const VENUE_WALK_METRES: Record<string, Record<string, number>> = {
+  // Routed from the station entrance for the light-rail guide (checked 2026-10-29).
+  "/hotels/near-union-station": {
+    "the-crawford-hotel": 103,
+    "limelight-denver": 146,
+    "the-oxford-hotel": 214,
+    "hotel-indigo-denver-downtown-union-station-by-ihg": 330,
+    "the-maven-hotel-at-dairy-block": 483,
+    "the-rally-hotel-at-mcgregor-square": 592,
+    "hilton-garden-inn-denver-union-station": 594,
+  },
   "/hotels/near-coors-field": {
     "the-rally-hotel-at-mcgregor-square": 198,
     "the-maven-hotel-at-dairy-block": 412,
@@ -286,6 +296,7 @@ export const VENUE_WALK_METRES: Record<string, Record<string, number>> = {
 
 /** When each venue's routing was last run. Shown on the page. */
 export const VENUE_WALK_DATED: Record<string, string> = {
+  "/hotels/near-union-station": "2026-10-29",
   "/hotels/near-coors-field": "2026-08-29",
   "/hotels/near-ball-arena": "2026-08-29",
   "/hotels/near-convention-center": "2026-08-29",

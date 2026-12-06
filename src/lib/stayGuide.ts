@@ -49,6 +49,7 @@ export const STAY_AREAS: StayArea[] = [
     skip:
       "Skip LoDo if you want quiet. Bar close is 2am and the blocks around Blake Street are loud on weekend nights — ask for a room off the street side. Skip it too if value matters more than convenience: RiNo and Capitol Hill put you 10 to 20 minutes away for meaningfully less, and on a game weekend the saving is large enough to notice.",
     venueLinks: [
+      { href: "/hotels/near-union-station", label: "Hotels near Union Station" },
       { href: "/hotels/near-coors-field", label: "Where to stay for a Rockies game" },
       { href: "/hotels/near-ball-arena", label: "Where to stay for a Nuggets or Avalanche game" },
     ],
@@ -114,6 +115,7 @@ export const STAY_AREAS: StayArea[] = [
       "Skip Cherry Creek if you want nightlife — it's quiet after dinner by design, and that's the product rather than a flaw. Skip it if the budget is tight, because you can eat at the same restaurants and sleep somewhere else for considerably less. And skip it on a first two-night visit, when you'll spend the trip commuting to the things you came to see.",
     venueLinks: [
       { href: "/hotels/near-cherry-creek", label: "Hotels in Cherry Creek" },
+      { href: "/denver/mountain-view-hotels", label: "Which Denver hotels actually sell a mountain-view room" },
     ],
   },
   {
@@ -136,6 +138,7 @@ export const STAY_AREAS: StayArea[] = [
       "Two honest warnings. 16th Street still has vacant storefronts and stretches of it feel half-finished, though the trend is going the right way — retail vacancy hit its lowest level since tracking began in 2021, and foot traffic was up 13% year over year by April 2026. And the blocks toward the Capitol and the eastern edge of the ballpark district get thin on foot after dark — not dangerous so much as empty, which is a different thing but still worth knowing when you're picking which end of downtown to book.",
     venueLinks: [
       { href: "/hotels/near-convention-center", label: "Where to stay for a Convention Center conference" },
+      { href: "/denver/mountain-view-hotels", label: "Which Denver hotels actually sell a mountain-view room" },
     ],
   },
   {
@@ -179,8 +182,7 @@ export const STAY_AREAS: StayArea[] = [
     skip:
       "Skip Uptown if the trip is built around Coors Field or Ball Arena — you'll walk 25 minutes or pay for rides both ways. Skip it too if you want a hotel with a pool and a view, because that isn't what's here. It's a neighborhood you stay in to eat well and spend nothing on the room.",
     venueLinks: [
-      { href: "/hotels/near-city-park", label: "Hotels near City Park" },
-      { href: "/hotels/near-denver-zoo", label: "Hotels near the Denver Zoo" },
+      { href: "/hotels/near-denver-zoo", label: "Hotels near the Denver Zoo & City Park" },
     ],
   },
   {

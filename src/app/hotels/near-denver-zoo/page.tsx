@@ -12,18 +12,22 @@ import { fitTitle, fitDescription } from "@/lib/seo";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: fitTitle("Hotels Near Denver Zoo — Best Places to Stay in City Park"),
+  title: fitTitle("Hotels Near the Denver Zoo & City Park, Denver"),
   description:
-    fitDescription("Hotels near the Denver Zoo in City Park: the closest walkable neighborhoods, family hotels with a pool, and the best budget picks."),
+    fitDescription("Hotels near the Denver Zoo and City Park: the closest walkable neighborhoods for the zoo and the Museum of Nature & Science, family pool picks and budget stays."),
   alternates: { canonical: "https://davelovesdenver.com/hotels/near-denver-zoo" },
   openGraph: {
-    title: "Hotels Near Denver Zoo Denver",
-    description: "Hotels near the Denver Zoo — Uptown, Five Points, and Capitol Hill options from a local.",
+    title: "Hotels Near the Denver Zoo & City Park",
+    description: "Where to stay near the Denver Zoo, the Museum of Nature & Science and City Park — Uptown, Capitol Hill, Congress Park and Five Points options from a local.",
     url: "https://davelovesdenver.com/hotels/near-denver-zoo",
   },
 };
 
 const FAQS = [
+  {
+    q: "What neighborhoods are closest to City Park?",
+    a: "City Park is bordered by Uptown to the west, City Park West to the southwest, Congress Park to the south, and Park Hill to the east. Hotels in Uptown and Congress Park put you closest to the zoo, the museum and the rest of the park.",
+  },
   {
     q: "What hotels are closest to the Denver Zoo?",
     a: "The Denver Zoo is in City Park on the east side of downtown. Uptown is the closest neighborhood with real hotel options — about a 10-minute walk or short drive. Capitol Hill and Five Points also have options within 15 minutes.",
@@ -35,6 +39,10 @@ const FAQS = [
   {
     q: "What else is in City Park near the Denver Zoo?",
     a: "City Park is one of Denver's best parks — lake, tennis courts, and great skyline views. The Denver Museum of Nature & Science is right there too. It's a genuinely good place to spend a morning before or after the zoo.",
+  },
+  {
+    q: "When is City Park Jazz?",
+    a: "City Park Jazz runs on Sunday afternoons in summer — typically June through August. It's free, family-friendly, and one of the best recurring events in Denver. Bring a blanket and something from a nearby food truck.",
   },
   {
     q: "How much time do you need at the Denver Zoo?",
@@ -73,14 +81,14 @@ export default async function HotelsNearDenverZooPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: "https://davelovesdenver.com" },
-          { "@type": "ListItem", position: 2, name: "Hotels Near Denver Zoo", item: "https://davelovesdenver.com/hotels/near-denver-zoo" },
+          { "@type": "ListItem", position: 2, name: "Hotels Near the Denver Zoo & City Park", item: "https://davelovesdenver.com/hotels/near-denver-zoo" },
         ]},
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({
           "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a },
         }))},
         { "@context": "https://schema.org", "@type": "WebPage",
-          name: "Hotels Near Denver Zoo",
-          description: "The best hotels near the Denver Zoo in City Park — walkable options in Uptown, Five Points, and Capitol Hill. A local's guide to staying close to one of Denver's best attractions.",
+          name: "Hotels Near the Denver Zoo & City Park",
+          description: "The best hotels near the Denver Zoo, the Denver Museum of Nature & Science and City Park — walkable options in Uptown, Capitol Hill, Congress Park and Five Points.",
           url: "https://davelovesdenver.com/hotels/near-denver-zoo",
           speakableSpecification: { "@type": "SpeakableSpecification", cssSelector: ["[data-speakable]"] },
         },
@@ -96,12 +104,12 @@ export default async function HotelsNearDenverZooPage() {
           <nav className="flex items-center gap-2 text-sm text-white/50 mb-6">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
-            <span className="text-white/80">Hotels Near Denver Zoo</span>
+            <span className="text-white/80">Hotels Near the Denver Zoo &amp; City Park</span>
           </nav>
           <p className="text-denver-amber text-sm font-semibold uppercase tracking-widest mb-3">City Park, Denver</p>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Hotels Near Denver Zoo</h1>
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight" data-speakable>Hotels Near the Denver Zoo &amp; City Park</h1>
           <p className="mt-4 text-lg text-white/70 max-w-2xl" data-speakable>
-            The Denver Zoo is one of the best in the country — right in City Park with the Rockies as a backdrop. Here&apos;s where to stay close by.
+            Stay in Uptown. It&apos;s the closest neighborhood with real hotels, a walk through City Park to the zoo and the Museum of Nature &amp; Science, with 17th Avenue restaurants on the way back. Capitol Hill is the budget move, Congress Park the quiet one, and downtown works if the zoo is one stop on a bigger trip.
           </p>
         </div>
       </section>
@@ -118,6 +126,10 @@ export default async function HotelsNearDenverZooPage() {
             <div>
               <h3 className="font-bold mb-1">Capitol Hill (10–15 min)</h3>
               <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">South of Uptown and City Park — has some budget-friendly and boutique hotel options. Good neighborhood with its own character, walkable to Cheesman Park and the zoo.</p>
+            </div>
+            <div>
+              <h3 className="font-bold mb-1">Congress Park (south of the park)</h3>
+              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Just south of City Park, Congress Park is a quiet residential neighborhood with some B&amp;B and smaller hotel options. Close to the Botanic Gardens as well, if you want both in one trip.</p>
             </div>
             <div>
               <h3 className="font-bold mb-1">Five Points / RiNo (15 min)</h3>
@@ -191,12 +203,12 @@ export default async function HotelsNearDenverZooPage() {
 
       {/* Visit Tips */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-slate-100 dark:border-slate-800">
-        <h2 className="text-xl font-bold mb-6">Zoo Visit Tips</h2>
+        <h2 className="text-xl font-bold mb-6">Zoo &amp; City Park Tips</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             { title: "Go Early", body: "The zoo opens at 9am. Early mornings mean more active animals, cooler temperatures, and thinner crowds. Budget 3–4 hours for a thorough visit." },
-            { title: "City Park First", body: "City Park surrounds the zoo — take a walk around the lake before or after your visit. The views of the Denver skyline and Rockies are some of the best in the city." },
-            { title: "Denver Museum Next Door", body: "The Denver Museum of Nature & Science is right next to the zoo — combine both in a day trip or save one for the next morning." },
+            { title: "City Park Jazz: Free Sundays", body: "From June through August, City Park Jazz runs Sunday afternoons. It's free, family-friendly, and one of the best recurring events in Denver. Bring a blanket and arrive early for a good spot." },
+            { title: "DMNS on Clear Days", body: "The Denver Museum of Nature & Science sits on a hill next to the zoo. On clear days, the view of the Rockies from the museum's east steps is one of the best in Denver. Worth the walk up even if you're not going in." },
           ].map((tip) => (
             <div key={tip.title} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5">
               <h3 className="font-bold mb-2">{tip.title}</h3>
@@ -212,7 +224,6 @@ export default async function HotelsNearDenverZooPage() {
         <div className="flex flex-wrap gap-3">
           <Link href="/denver/uptown" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Uptown guide</Link>
           <Link href="/denver/uptown/restaurants" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Uptown restaurants</Link>
-          <Link href="/hotels/near-city-park" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Hotels near City Park</Link>
           <Link href="/hotels/near-botanic-gardens" className="inline-flex items-center px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-sm text-sm font-medium hover:border-denver-amber hover:text-denver-amber transition-colors">Hotels near Botanic Gardens</Link>
         </div>
       </section>
@@ -235,9 +246,6 @@ export default async function HotelsNearDenverZooPage() {
         <div className="flex flex-wrap gap-3">
           <Link href="/denver/where-to-stay" className="inline-flex items-center gap-2 px-5 py-2.5 bg-denver-navy hover:bg-denver-navy/90 text-white text-sm font-semibold rounded-sm transition-colors">
             Full Denver hotel guide &rarr;
-          </Link>
-          <Link href="/hotels/near-city-park" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
-            Hotels near City Park &rarr;
           </Link>
           <Link href="/hotels/near-botanic-gardens" className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-700 hover:border-denver-amber hover:text-denver-amber text-sm font-semibold rounded-sm transition-colors">
             Hotels near Botanic Gardens &rarr;

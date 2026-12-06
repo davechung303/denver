@@ -28,8 +28,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
+  // Category pages that 301 to an editorial guide (see next.config.ts redirects).
+  const redirectedCategoryPages = new Set(["airport/hotels"]);
   const categoryPages: MetadataRoute.Sitemap = NEIGHBORHOODS.flatMap((n) =>
-    CATEGORIES.map((c) => ({
+    CATEGORIES.filter((c) => !redirectedCategoryPages.has(`${n.slug}/${c.slug}`)).map((c) => ({
       url: `${BASE_URL}/denver/${n.slug}/${c.slug}`,
       lastModified: now,
       changeFrequency: "daily" as const,
@@ -158,13 +160,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { url: `${BASE_URL}/hotels/near-empower-field`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/hotels/near-union-station`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/hotels/denver-airport-park-and-fly`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/hotels/hilton-denver`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/hotels/marriott-denver`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/hotels/hyatt-denver`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${BASE_URL}/hotels/near-coors-field`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-ball-arena`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-mission-ballroom`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-fiddlers-green`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-convention-center`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-denver-airport`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
-    { url: `${BASE_URL}/hotels/near-city-park`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-botanic-gardens`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/near-cherry-creek`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/hotels/best-value-denver`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.8 },

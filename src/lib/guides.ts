@@ -1128,6 +1128,7 @@ export const GUIDES: Record<string, Guide> = {
           "Because those hotels sell park-and-fly packages, and the flag gets misread. Every airport-corridor property we checked charges for parking on its own site: $12 at the Home2 Suites, $15 at the Homewood Suites, $15.99 at the Staybridge, $16 at the Hampton Gateway Park, $17 at the Residence Inn Gateway Park.",
         body: [
           "This is the single most common piece of wrong information about Denver hotels, and it is wrong in the direction that costs you money — you book expecting free and pay $17 a night. Park-and-fly is a paid package that includes leaving your car while you travel. It is not the same as free overnight parking, and it usually requires an actual stay.",
+          "If leaving your car while you fly is the point, [which DIA hotels publish a park-and-fly package, and when the airport's own lots are cheaper](/hotels/denver-airport-park-and-fly), is the page you want.",
           "Airport parking is still cheap in absolute terms, which is the honest framing: $12 to $17 a night against $42 to $70 downtown. Just do not book it believing it is nothing.",
         ],
       },
@@ -1339,7 +1340,7 @@ export const GUIDES: Record<string, Guide> = {
     slug: "mountain-view-hotels",
     experiences: { term: "Rocky Mountain day trip from Denver", heading: "Or go and stand in them", note: "A good west-facing room shows you the Front Range from 40 miles away. These put you in it and back by dinner \u2014 and none of them needs a car.", afterSection: 2 },
     title: "Denver Hotels With Mountain Views: Which Ones Are Actually Real",
-    metaTitle: "Denver Hotels With Mountain Views: Which Ones Are Real",
+    metaTitle: "Denver Hotels With Mountain Views: The 4 You Can Book",
     metaDescription:
       "Only four Denver hotels sell a room named for the mountain view. We checked every published room list and mined our own guest-review data. Here's what you get, and where the upgrade is a waste.",
     ogTitle: "Denver Mountain-View Hotels: Four Real Ones, and the Traps",
@@ -1978,6 +1979,7 @@ export const GUIDES: Record<string, Guide> = {
           note: "If you are arriving by train and leaving by train, this is the shortlist. Nothing else in Denver is this close to this much rail.",
         },
         body: [
+          "The full walk-timed list, with the cheaper hotels a few blocks further out, is in our [guide to hotels near Union Station](/hotels/near-union-station).",
           "The Crawford is worth understanding properly: the hotel occupies the upper floors of Denver Union Station itself, so the walk from your room to the airport train is an elevator and a lobby. For a late arrival or an early departure that is not a small thing.",
           "One caution about the neighborhood rather than the trains: this is the loudest corner of LoDo on a weekend night, and several of these hotels charge a destination fee of $28 to $30 on top of the rate — [which Denver hotels charge that, and what the law now says about disclosing it](/denver/resort-fees), is worth reading before you compare rates. The station itself also carries a reputation that [the district-level data complicates](/denver/is-downtown-denver-safe). Neither of those shows up on a transit map.",
           "One more thing a transit map will not tell you: Union Station is also where the mountains leave from. [The Winter Park Express and the Snowstang buses](/denver/ski-basecamp) both depart from here, which in winter is the strongest argument for this cluster over anywhere else in the city.",

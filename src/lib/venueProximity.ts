@@ -17,6 +17,7 @@ export interface Venue {
 }
 
 export const VENUES: Venue[] = [
+  { href: "/hotels/near-union-station", label: "the airport train at Union Station", lat: 39.7527, lng: -105.0002 },
   { href: "/hotels/near-coors-field", label: "a Rockies game", lat: 39.7559, lng: -104.9942 },
   { href: "/hotels/near-ball-arena", label: "a Nuggets or Avalanche game", lat: 39.7486, lng: -105.0076 },
   { href: "/hotels/near-empower-field", label: "a Broncos game", lat: 39.7439, lng: -105.0201 },
@@ -26,8 +27,7 @@ export const VENUES: Venue[] = [
   { href: "/hotels/near-national-western", label: "the National Western Stock Show", lat: 39.7796, lng: -104.9711 },
   { href: "/hotels/near-denver-airport", label: "an early flight out of DEN", lat: 39.8561, lng: -104.6737 },
   { href: "/hotels/near-red-rocks", label: "a Red Rocks concert", lat: 39.6654, lng: -105.2057 },
-  { href: "/hotels/near-denver-zoo", label: "a Denver Zoo day", lat: 39.7496, lng: -104.9494 },
-  { href: "/hotels/near-city-park", label: "City Park and the museum", lat: 39.7476, lng: -104.9505 },
+  { href: "/hotels/near-denver-zoo", label: "the Denver Zoo and City Park", lat: 39.7496, lng: -104.9494 },
   { href: "/hotels/near-botanic-gardens", label: "the Botanic Gardens", lat: 39.7320, lng: -104.9614 },
   { href: "/hotels/near-elitch-gardens", label: "a day at Elitch Gardens", lat: 39.7500, lng: -105.0090 },
   { href: "/hotels/near-cherry-creek", label: "Cherry Creek", lat: 39.7180, lng: -104.9530 },
