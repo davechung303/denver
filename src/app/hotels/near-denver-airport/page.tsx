@@ -159,7 +159,7 @@ export default async function HotelsNearDenverAirportPage() {
               <a href="#all-airport-hotels"
                 className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-denver-amber hover:bg-[#8c2b17] text-white text-sm font-semibold rounded-sm transition-colors"
               >
-                See all {bookable.length} bookable airport hotels &darr;
+                {`See all ${bookable.length} bookable airport hotels`} &darr;
               </a>
             ) : (
               <a href={expediaDenverHotelsUrl("Denver Airport")} target="_blank" rel="noopener noreferrer sponsored"
@@ -184,7 +184,7 @@ export default async function HotelsNearDenverAirportPage() {
         <section id="all-airport-hotels" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-slate-100 dark:border-slate-800">
           <h2 className="text-xl font-bold mb-2">Every Bookable Hotel Near DEN</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-2xl">
-            The other {moreHotels.length} airport-area hotels we can link you to directly, best-rated first. They cluster around Peña Blvd, Gateway Park and Tower Road. Shuttle hours vary, especially overnight, so confirm them when you book.
+            {`The other ${moreHotels.length} airport-area hotels we can link you to directly, best-rated first.`} They cluster around Peña Blvd, Gateway Park and Tower Road. Shuttle hours vary, especially overnight, so confirm them when you book.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
             {moreHotels.map((hotel) => <VenueHotelCard key={hotel.place_id} place={hotel} />)}
