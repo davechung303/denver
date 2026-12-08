@@ -159,7 +159,7 @@ export default async function HotelsNearDenverAirportPage() {
               <a href="#all-airport-hotels"
                 className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-denver-amber hover:bg-[#8c2b17] text-white text-sm font-semibold rounded-sm transition-colors"
               >
-                {`See all ${bookable.length} bookable airport hotels`} &darr;
+                {`See all ${bookable.length} bookable airport hotels \u2193`}
               </a>
             ) : (
               <a href={expediaDenverHotelsUrl("Denver Airport")} target="_blank" rel="noopener noreferrer sponsored"
