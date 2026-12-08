@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getPlaces, isRealHotel, photoUrl, type Place } from "@/lib/places";
+import { getPlaces, isRealHotel, photoUrl, qualityScore } from "@/lib/places";
 import VenueHotelCard from "@/components/VenueHotelCard";
 import { expediaDenverHotelsUrl } from "@/lib/travelpayouts";
 import BookYourTrip from "@/components/BookYourTrip";
@@ -70,7 +70,15 @@ const FAQS = [
 
 export default async function HotelsNearDenverAirportPage() {
   const places = await getPlaces("airport", "hotels");
-  const hotels = places.filter(isRealHotel).filter((p) => p.rating != null).slice(0, 6);
+  // /denver/airport/hotels now 301s here, so this page carries every bookable
+  // airport-area hotel, not just six. Only hotels with their own Expedia deep link
+  // are shown as picks; a generic search fallback wastes the click.
+  const bookable = places
+    .filter(isRealHotel)
+    .filter((p) => p.rating != null && p.expedia_affiliate_url)
+    .sort((a, b) => qualityScore(b) - qualityScore(a));
+  const hotels = bookable.slice(0, 6);
+  const moreHotels = bookable.slice(6);
   const heroPhoto = hotels.find((h) => h.photos?.[0])?.photos?.[0];
 
   return (
@@ -83,6 +91,13 @@ export default async function HotelsNearDenverAirportPage() {
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQS.map((f) => ({
           "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a },
         }))},
+        { "@context": "https://schema.org", "@type": "ItemList",
+          name: "Bookable hotels near Denver International Airport",
+          itemListElement: bookable.map((h, i) => ({
+            "@type": "ListItem", position: i + 1, name: h.name,
+            url: `https://davelovesdenver.com/denver/${h.neighborhood_slug}/hotels/${h.slug}`,
+          })),
+        },
         { "@context": "https://schema.org", "@type": "WebPage",
           name: "Hotels Near Denver Airport (DEN)",
           description: "The best hotels near Denver International Airport — from the Westin connected to the terminal to the Gaylord Rockies and budget options along Peña Blvd. Honest picks for early flights and late arrivals.",
@@ -140,11 +155,19 @@ export default async function HotelsNearDenverAirportPage() {
           <div className="flex flex-col gap-2">
             <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1">Top-Rated Options</p>
             {hotels.map((hotel) => <VenueHotelCard key={hotel.place_id} place={hotel} />)}
-            <a href={expediaDenverHotelsUrl("Denver Airport")} target="_blank" rel="noopener noreferrer sponsored"
-              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-denver-amber hover:bg-[#8c2b17] text-white text-sm font-semibold rounded-sm transition-colors"
-            >
-              See all Denver Airport hotels &rarr;
-            </a>
+            {moreHotels.length > 0 ? (
+              <a href="#all-airport-hotels"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-denver-amber hover:bg-[#8c2b17] text-white text-sm font-semibold rounded-sm transition-colors"
+              >
+                {`See all ${bookable.length} bookable airport hotels \u2193`}
+              </a>
+            ) : (
+              <a href={expediaDenverHotelsUrl("Denver Airport")} target="_blank" rel="noopener noreferrer sponsored"
+                className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-denver-amber hover:bg-[#8c2b17] text-white text-sm font-semibold rounded-sm transition-colors"
+              >
+                See all Denver Airport hotels &rarr;
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -155,6 +178,19 @@ export default async function HotelsNearDenverAirportPage() {
         heading="Have your dates?"
         blurb="Rates near DEN airport swing hard by date. Run a live price check for your exact nights before you pick a hotel below."
       />
+
+      {/* Every bookable airport-area hotel (was /denver/airport/hotels) */}
+      {moreHotels.length > 0 && (
+        <section id="all-airport-hotels" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-slate-100 dark:border-slate-800">
+          <h2 className="text-xl font-bold mb-2">Every Bookable Hotel Near DEN</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-2xl">
+            {`The other ${moreHotels.length} airport-area hotels we can link you to directly, best-rated first.`} They cluster around Peña Blvd, Gateway Park and Tower Road. Shuttle hours vary, especially overnight, so confirm them when you book.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {moreHotels.map((hotel) => <VenueHotelCard key={hotel.place_id} place={hotel} />)}
+          </div>
+        </section>
+      )}
 
       {/* Full-width Stay22 map */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-slate-100 dark:border-slate-800">
