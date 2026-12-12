@@ -60,15 +60,15 @@ function categoryFromTypes(types: string[] | undefined): string {
 }
 
 /** Videos whose mentions name this business, optionally narrowed by title. */
-async function videosFor(job: Job): Promise<{ ids: string[]; titles: string[]; primary: string[] }> {
-  const wanted = new Set(job.aliases.map((a) => normalize(a)));
-  // Pull candidate rows by the longest word of each alias, then compare whole names.
-  const words = [...new Set(job.aliases.map((a) => normalize(a).split(" ").sort((x, y) => y.length - x.length)[0]).filter((w) => w && w.length >= 3))];
-  if (words.length === 0) return { ids: [], titles: [], primary: [] };
+async function videosFor(job: Pick<Job, "aliases" | "titleIncludes">): Promise<{ ids: string[]; titles: string[]; primary: string[] }> {
+  // One pattern per alias, every word in order ("Bob's Atomic Burgers" -> %bob%s%atomic%burgers%),
+  // so a common word like "burgers" can't flood the result.
+  const patterns = [...new Set(job.aliases.map((a) => `%${a.replace(/[^A-Za-z0-9]+/g, "%")}%`.replace(/%+/g, "%")))];
+  if (patterns.length === 0) return { ids: [], titles: [], primary: [] };
   const { data } = await supabaseAdmin
     .from("video_mentions")
     .select("video_id, name, is_primary, youtube_videos(title)")
-    .or(words.map((w) => `name.ilike.%${w.replace(/[,()%*]/g, "")}%`).join(","))
+    .or(patterns.map((p) => `name.ilike.${p}`).join(","))
     .limit(200);
 
   const ids: string[] = [];
@@ -76,9 +76,9 @@ async function videosFor(job: Job): Promise<{ ids: string[]; titles: string[]; p
   const primary: string[] = [];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   for (const row of (data ?? []) as any[]) {
-    const n = normalize(row.name);
-    if (!wanted.has(n) && !job.aliases.some((a) => nameSimilarity(a, row.name) >= 0.85)) continue;
+    if (!job.aliases.some((a) => similarity(a, row.name) >= 0.85)) continue;
     const title: string = row.youtube_videos?.title ?? "";
+    if (!title || /^(deleted|private) video$/i.test(title)) continue;
     if (job.titleIncludes && !job.titleIncludes.some((t) => title.toLowerCase().includes(t.toLowerCase()))) continue;
     if (ids.includes(row.video_id)) continue;
     ids.push(row.video_id);
@@ -86,6 +86,54 @@ async function videosFor(job: Job): Promise<{ ids: string[]; titles: string[]; p
     if (row.is_primary) primary.push(row.video_id);
   }
   return { ids, titles, primary };
+}
+
+/**
+ * Name similarity that also survives spacing ("GetRight's" vs "Get Right's")
+ * and Google's decorated names ("Mango House - Enter South Side Only"): if
+ * every word of the name we want is in theirs, that counts as 0.8.
+ */
+function similarity(want: string, got: string): number {
+  const compact = (x: string) => normalize(x).replace(/\s+/g, "");
+  if (compact(want) && compact(want) === compact(got)) return 1;
+  const base = nameSimilarity(want, got);
+  return Math.max(base, containsAllWords(want, got) ? 0.8 : 0);
+}
+
+function containsAllWords(want: string, got: string): boolean {
+  const w = normalize(want).split(" ").filter(Boolean);
+  const g = new Set(normalize(got).split(" "));
+  return w.length > 0 && w.every((t) => g.has(t));
+}
+
+/** Kilometers from downtown Denver. */
+function kmFromDenver(lat: number | null, lng: number | null): number {
+  if (lat == null || lng == null) return Infinity;
+  const dLat = ((lat - 39.7392) * Math.PI) / 180;
+  const dLng = ((lng + 104.9903) * Math.PI) / 180;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos((39.7392 * Math.PI) / 180) * Math.cos((lat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+/** Refresh the video lists of rows not yet applied (cheap: database only). */
+async function refreshVideoLists(): Promise<number> {
+  const { data } = await supabaseAdmin.from(QUEUE).select("key, aliases, warnings").in("status", ["proposed", "approved"]);
+  let changed = 0;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  for (const row of (data ?? []) as any[]) {
+    const entry = FILMED_PLACE_ADDS.find((e) => e.key === row.key);
+    const aliases: string[] = entry?.aliases ?? row.aliases ?? [];
+    if (aliases.length === 0) continue;
+    const v = await videosFor({ aliases, titleIncludes: entry?.titleIncludes });
+    const warnings = (row.warnings as string[]).filter((w) => w !== "No videos found for these names");
+    if (v.ids.length === 0) warnings.unshift("No videos found for these names");
+    await supabaseAdmin
+      .from(QUEUE)
+      .update({ aliases, video_ids: v.ids, video_titles: v.titles, primary_video_ids: v.primary, warnings })
+      .eq("key", row.key);
+    changed++;
+  }
+  return changed;
 }
 
 /** A slug no other place uses: the name, then the name plus the city. */
@@ -127,7 +175,7 @@ async function searchJob(job: Job) {
     .limit(40);
   const existing = (onSite ?? [])
     .filter((p) => !isExcludedPlace(p.slug))
-    .map((p) => ({ ...p, score: nameSimilarity(job.name, p.name) }))
+    .map((p) => ({ ...p, score: similarity(job.name, p.name) }))
     .filter((p) => p.score >= 0.8 && (!job.expectArea || (p.address ?? "").toLowerCase().includes(job.expectArea.toLowerCase())))
     .sort((a, b) => b.score - a.score);
   if (existing.length > 0) {
@@ -154,8 +202,12 @@ async function searchJob(job: Job) {
   // 2. One Google lookup.
   const results = await searchOnePlace(job.query);
   const scored = results
+    // Location bias is only a bias: drop anything outside day-trip range (a
+    // Las Vegas branch of a chain is not the place Dave filmed).
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .map((r: any) => ({ r, score: nameSimilarity(job.name, r.displayName?.text ?? "") }))
+    .filter((r: any) => kmFromDenver(r.location?.latitude ?? null, r.location?.longitude ?? null) <= 80)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .map((r: any) => ({ r, score: similarity(job.name, r.displayName?.text ?? "") }))
     .sort((a, b) => b.score - a.score);
   const best = scored[0];
   if (!best || best.score < 0.5) {
@@ -174,8 +226,12 @@ async function searchJob(job: Job) {
 
   const { data: dup } = await supabaseAdmin.from("places").select("place_id").eq("place_id", r.id).limit(1);
   const exists = !!dup?.length;
-  const slug = exists ? null : await freeSlug(r.displayName?.text ?? job.name, address, r.id);
-  const row = exists ? null : googlePlaceToRow(r, category, slug!);
+  // Google often decorates names ("Mango House - Enter South Side Only",
+  // "Tea Street Parker"). If theirs contains every word of ours, use ours.
+  const googleName: string = r.displayName?.text ?? job.name;
+  const displayName = containsAllWords(job.name, googleName) ? job.name : googleName;
+  const slug = exists ? null : await freeSlug(displayName, address, r.id);
+  const row = exists ? null : { ...googlePlaceToRow(r, category, slug!), name: displayName };
 
   return {
     ...base,
@@ -248,7 +304,8 @@ export async function searchFilmedPlaces(limit = 60, budgetMs = 240_000) {
   const pendingEntries = FILMED_PLACE_ADDS.filter((e) => !known.has(e.key)).map(jobFromEntry);
   const jobs = (pendingEntries.length > 0 ? pendingEntries : await recentMissingJobs(queued)).slice(0, limit);
 
-  const summary = { searched: 0, proposed: 0, autoApproved: 0, onSite: 0, noMatch: 0, closed: 0, errors: 0, log: [] as string[] };
+  const summary = { searched: 0, refreshed: 0, proposed: 0, autoApproved: 0, onSite: 0, noMatch: 0, closed: 0, errors: 0, log: [] as string[] };
+  summary.refreshed = await refreshVideoLists();
   for (const job of jobs) {
     if (Date.now() - started > budgetMs) break;
     try {

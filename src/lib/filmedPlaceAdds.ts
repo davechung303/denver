@@ -60,7 +60,7 @@ export const FILMED_PLACE_ADDS: FilmedPlaceAdd[] = [
   s({ key: "grandview-tavern", name: "Grandview Tavern & Grill", query: "Grandview Tavern Arvada CO", category: "restaurants", aliases: ["Grandview Tavern & Grill", "Grandview Tavern"], expectArea: "Arvada" }),
   s({ key: "chicha-san-chen", name: "Chicha San Chen", query: "Chicha San Chen Westminster CO", category: "coffee", aliases: ["Chicha San Chen"], expectArea: "Westminster" }),
   s({ key: "17-szechuan-taste", name: "17 Szechuan Taste", query: "17 Szechuan Taste Westminster CO", category: "restaurants", aliases: ["17 Sichuan Taste", "17 Szechuan Taste"], expectArea: "Westminster", note: "Dave: it's in Westminster" }),
-  s({ key: "get-rights", name: "Get Right's", query: "Get Right's Wheat Ridge CO", category: "restaurants", aliases: ["Get Right's", "Get Rights"], expectArea: "Wheat Ridge" }),
+  s({ key: "get-rights", name: "Get Right's", query: "Get Right's Wheat Ridge CO", category: "restaurants", aliases: ["Get Right's", "Get Rights", "GetRight's"], expectArea: "Wheat Ridge" }),
   s({ key: "annes-pie-cafe", name: "Anne's Pie Cafe", query: "Anne's Pie Cafe Wheat Ridge CO", category: "restaurants", aliases: ["Ann's Pie Cafe", "Anne's Pie Cafe"], expectArea: "Wheat Ridge" }),
   s({ key: "ca-phe-thornton", name: "Ca Phe", query: "Ca Phe Vietnamese Thornton CO", category: "restaurants", aliases: ["Cafe Banh Mi", "Ca Phe"], expectArea: "Thornton", note: "Captions said Cafe Banh Mi; Dave: it's Ca Phe in Thornton" }),
   s({ key: "bobs-atomic-burgers", name: "Bob's Atomic Burgers", query: "Bob's Atomic Burgers Golden CO", category: "restaurants", aliases: ["Bob's Atomic Burgers"], expectArea: "Golden" }),
@@ -94,7 +94,7 @@ export const FILMED_PLACE_ADDS: FilmedPlaceAdd[] = [
   // place. DIA outposts and other-location rows are left out on purpose.
   l({ key: "link-casa-bonita", name: "Casa Bonita", query: "Casa Bonita Lakewood CO", category: "restaurants", aliases: ["Casa Bonita"] }),
   l({ key: "link-cherry-cricket", name: "The Cherry Cricket", query: "The Cherry Cricket Denver CO", category: "restaurants", aliases: ["The Cherry Cricket", "Cherry Cricket"] }),
-  l({ key: "link-nanas-dim-sum", name: "Nanas Dim Sum & Dumplings", query: "Nanas Dim Sum Dumplings Havana Aurora CO", category: "restaurants", aliases: ["Nana's Dim Sum & Dumplings", "Nanas Dim Sum"] }),
+  l({ key: "link-nanas-dim-sum", name: "Nanas Dim Sum & Dumplings", query: "Nanas Dim Sum Dumplings Havana Aurora CO", category: "restaurants", aliases: ["Nana's Dim Sum & Dumplings", "Nanas Dim Sum"], expectArea: "Aurora" }),
   l({ key: "link-cart-driver", name: "Cart-Driver RiNo", query: "Cart-Driver RiNo Denver CO", category: "restaurants", aliases: ["Cart-Driver", "Cart Driver"] }),
   l({ key: "link-white-pie", name: "White Pie", query: "White Pie Denver CO", category: "restaurants", aliases: ["White Pie"] }),
   l({ key: "link-redeemer-pizza", name: "Redeemer Pizza", query: "Redeemer Pizza Denver CO", category: "restaurants", aliases: ["Redeemer Pizza"] }),
