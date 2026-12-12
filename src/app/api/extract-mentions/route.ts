@@ -3,7 +3,7 @@ import { extractVideoMentions } from "@/lib/videoMentions";
 
 export const maxDuration = 300;
 
-// Every 10 minutes: record every business named in videos not yet read (see
+// Every 2 hours, 40 minutes after the matcher: record every business named in videos not yet read (see
 // src/lib/videoMentions.ts). Backfills the archive, then handles new uploads;
 // with nothing pending it exits in a second.
 export async function GET(request: Request) {

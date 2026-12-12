@@ -13,11 +13,11 @@ const CLUSTER_PX = 44;
 const PLAY_SVG =
   '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 
-function pinIcon(count: number, active: boolean): L.DivIcon {
+function pinIcon(count: number, active: boolean, kind: string): L.DivIcon {
   const badge = count > 1 ? `<span class="vm-badge">${count}</span>` : "";
   return L.divIcon({
     className: "",
-    html: `<div class="vm-pin${active ? " vm-pin--active" : ""}">${PLAY_SVG}${badge}</div>`,
+    html: `<div class="vm-pin vm-pin--${kind}${active ? " vm-pin--active" : ""}">${PLAY_SVG}${badge}</div>`,
     iconSize: [34, 34],
     iconAnchor: [17, 17],
   });
@@ -33,25 +33,41 @@ function clusterIcon(count: number): L.DivIcon {
 }
 
 /**
- * Map of places Dave has filmed. One pin per place; pins that overlap at the
- * current zoom are grouped into a numbered cluster that zooms in on click.
- * Clicking a pin opens a panel with the place and its videos.
+ * Map of places Dave has filmed. One pin per place, colored by kind; pins that
+ * overlap at the current zoom are grouped into a numbered cluster that zooms
+ * in on click. Clicking a pin opens a panel with the place and its videos.
+ *
+ * Selection can be controlled (selectedId + onSelect) so a list beside the map
+ * can open a pin; changing fitKey refits the view to the current pins.
  */
 export default function VideoMap({
   pins,
   center,
   zoom = 11,
   fitToPins = false,
+  selectedId,
+  onSelect,
+  fitKey,
 }: {
   pins: VideoMapPin[];
   center?: [number, number];
   zoom?: number;
   fitToPins?: boolean;
+  selectedId?: string | null;
+  onSelect?: (placeId: string | null) => void;
+  fitKey?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
-  const [selected, setSelected] = useState<VideoMapPin | null>(null);
+  const [ownSelectedId, setOwnSelectedId] = useState<string | null>(null);
+  const controlled = selectedId !== undefined;
+  const currentId = controlled ? selectedId : ownSelectedId;
+  const selected = pins.find((p) => p.placeId === currentId) ?? null;
+  const setSelected = (pin: VideoMapPin | null) => {
+    if (!controlled) setOwnSelectedId(pin?.placeId ?? null);
+    onSelect?.(pin?.placeId ?? null);
+  };
   const selectedRef = useRef<string | null>(null);
   selectedRef.current = selected?.placeId ?? null;
 
@@ -108,7 +124,7 @@ export default function VideoMap({
         if (g.pins.length === 1 || map.getZoom() >= 17) {
           for (const pin of g.pins) {
             const marker = L.marker([pin.lat, pin.lng], {
-              icon: pinIcon(pin.videos.length, selectedRef.current === pin.placeId),
+              icon: pinIcon(pin.videos.length, selectedRef.current === pin.placeId, pin.kind),
               title: pin.name,
               keyboard: true,
             });
@@ -133,7 +149,35 @@ export default function VideoMap({
     return () => {
       map.off("zoomend", draw);
     };
-  }, [pins, selected]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pins, selected?.placeId]);
+
+  // Refit when the caller's filter changes (not on first render: center/zoom win there).
+  const firstFit = useRef(true);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || fitKey === undefined) return;
+    if (firstFit.current) {
+      firstFit.current = false;
+      return;
+    }
+    if (pins.length > 1) {
+      map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number])), { padding: [40, 40], maxZoom: 15 });
+    } else if (pins.length === 1) {
+      map.setView([pins[0].lat, pins[0].lng], 15);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fitKey]);
+
+  // Bring a pin chosen outside the map (from the list) into view.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !controlled || !selected) return;
+    if (!map.getBounds().pad(-0.1).contains([selected.lat, selected.lng]) || map.getZoom() < 14) {
+      map.setView([selected.lat, selected.lng], Math.max(map.getZoom(), 15));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId]);
 
   return (
     <div className="relative w-full h-full">
@@ -142,6 +186,10 @@ export default function VideoMap({
           border: 2px solid #111; display: flex; align-items: center; justify-content: center; padding-left: 2px;
           box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; transition: transform .12s; }
         .vm-pin:hover { transform: scale(1.1); }
+        .vm-pin--drink { border-color: #7c3aed; color: #7c3aed; }
+        .vm-pin--coffee { border-color: #b45309; color: #b45309; }
+        .vm-pin--do { border-color: #047857; color: #047857; }
+        .vm-pin--stay { border-color: #1d4ed8; color: #1d4ed8; }
         .vm-pin--active { background: var(--denver-amber); color: #fff; border-color: var(--denver-amber); transform: scale(1.15); }
         .vm-badge { position: absolute; top: -6px; right: -8px; min-width: 18px; height: 18px; padding: 0 4px;
           border-radius: 9999px; background: var(--denver-amber); color: #fff; font: 700 11px/18px system-ui, sans-serif;

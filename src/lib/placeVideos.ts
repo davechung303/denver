@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { supabase, supabaseAdmin } from "./supabase";
 import { VOICE_GUIDE } from "./voiceGuide";
 import { isExcludedPlace } from "./excludedPlaces";
-import { isInNeighborhood } from "./neighborhoods";
+import { isInNeighborhood, isOutOfArea } from "./neighborhoods";
 import { fetchTranscript } from "./articles";
 
 /**
@@ -84,6 +84,16 @@ export async function getVideosForPlace(placeId: string): Promise<PlaceVideo[]> 
   );
 }
 
+export type PinKind = "eat" | "drink" | "coffee" | "do" | "stay";
+
+export function pinKind(categorySlug: string): PinKind {
+  if (categorySlug.startsWith("bars")) return "drink";
+  if (categorySlug.startsWith("coffee")) return "coffee";
+  if (categorySlug.startsWith("things-to-do")) return "do";
+  if (categorySlug.startsWith("hotels")) return "stay";
+  return "eat";
+}
+
 export interface VideoMapPin {
   placeId: string;
   name: string;
@@ -93,24 +103,38 @@ export interface VideoMapPin {
   rating: number | null;
   neighborhoodSlug: string;
   categorySlug: string;
+  kind: PinKind;
+  /** Newest video's publish date, ISO. */
+  latestAt: string | null;
+  /** Combined views of this place's videos. */
+  views: number;
   videos: { id: string; title: string; isShort: boolean; publishedAt: string | null }[];
 }
 
 /** One pin per place that has at least one visible video. Optionally limited to a neighborhood. */
 export async function getVideoMapPins(neighborhoodSlug?: string): Promise<VideoMapPin[]> {
-  const { data } = await supabase
-    .from("place_videos")
-    .select("place_id, is_primary, places(place_id, name, slug, neighborhood_slug, category_slug, lat, lng, rating), youtube_videos(video_id, title, duration_seconds, published_at)")
-    .eq("hidden", false)
-    .limit(5000);
+  // Paged: Supabase caps a single response at 1,000 rows.
+  const data: unknown[] = [];
+  for (let from = 0; from < 20_000; from += 1000) {
+    const { data: page } = await supabase
+      .from("place_videos")
+      .select("id, place_id, is_primary, places(place_id, name, slug, neighborhood_slug, category_slug, lat, lng, rating), youtube_videos(video_id, title, duration_seconds, published_at, view_count)")
+      .eq("hidden", false)
+      .order("id")
+      .range(from, from + 999);
+    data.push(...(page ?? []));
+    if (!page || page.length < 1000) break;
+  }
 
   const byPlace = new Map<string, VideoMapPin>();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  for (const row of (data ?? []) as any[]) {
+  for (const row of data as any[]) {
     const p = row.places;
     const v = row.youtube_videos;
     if (!p || !v || p.lat == null || p.lng == null) continue;
     if (isExcludedPlace(p.slug)) continue;
+    // Its page is hidden, so a pin would lead nowhere.
+    if (isOutOfArea(p.lat, p.lng, p.category_slug)) continue;
 
     let pin = byPlace.get(p.place_id);
     if (!pin) {
@@ -123,6 +147,9 @@ export async function getVideoMapPins(neighborhoodSlug?: string): Promise<VideoM
         rating: p.rating,
         neighborhoodSlug: p.neighborhood_slug,
         categorySlug: p.category_slug,
+        kind: pinKind(p.category_slug ?? ""),
+        latestAt: null,
+        views: 0,
         videos: [],
       };
       byPlace.set(p.place_id, pin);
@@ -134,11 +161,15 @@ export async function getVideoMapPins(neighborhoodSlug?: string): Promise<VideoM
         isShort: v.duration_seconds != null && v.duration_seconds <= SHORT_MAX_SECONDS,
         publishedAt: v.published_at,
       });
+      pin.views += Number(v.view_count ?? 0);
     }
   }
 
   let pins = [...byPlace.values()];
-  for (const pin of pins) pin.videos.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+  for (const pin of pins) {
+    pin.videos.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+    pin.latestAt = pin.videos[0]?.publishedAt ?? null;
+  }
 
   if (neighborhoodSlug) {
     // neighborhood_slug records how a place was fetched, not where it is — so
@@ -175,7 +206,7 @@ const STOP_WORDS = new Set([
   "restaurant", "restaurants", "kitchen", "cafe", "eatery", "company", "llc", "inc",
 ]);
 
-function normalize(s: string): string {
+export function normalize(s: string): string {
   return s
     .toLowerCase()
     .normalize("NFKD")
@@ -191,7 +222,7 @@ function tokens(s: string): string[] {
 }
 
 /** Dice coefficient over distinctive tokens. 1 = same words. */
-function nameSimilarity(a: string, b: string): number {
+export function nameSimilarity(a: string, b: string): number {
   const ta = new Set(tokens(a));
   const tb = new Set(tokens(b));
   if (ta.size === 0 || tb.size === 0) return normalize(a) === normalize(b) ? 1 : 0;
@@ -377,8 +408,8 @@ const TRANSCRIPT_RECHECK_MS = 6 * 3600 * 1000;
 
 /**
  * Cached transcript. With fetchIfMissing, a miss is fetched from YouTube (and
- * cached), but at most once every 6 hours per video: this runs every 10
- * minutes, and each caption check costs 50-250 units of a 10,000/day quota.
+ * cached), but at most once every 6 hours per video: this runs every 2 hours,
+ * and each caption check costs 50-250 units of a 10,000/day quota.
  */
 async function getTranscript(videoId: string, fetchIfMissing = false): Promise<string | null> {
   const { data } = await supabase.from("transcripts").select("transcript").eq("video_id", videoId).maybeSingle();

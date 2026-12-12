@@ -157,6 +157,54 @@ async function fetchAllPagesForQuery(body: Record<string, unknown>): Promise<any
   return results;
 }
 
+/**
+ * One Text Search call for a single named business (no second page), biased to
+ * the metro. Used to look up places Dave has filmed; see filmedPlaceQueue.ts.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function searchOnePlace(textQuery: string): Promise<any[]> {
+  const { places } = await searchPlaces({
+    textQuery,
+    maxResultCount: 5,
+    languageCode: "en",
+    locationBias: { circle: { center: { latitude: 39.7392, longitude: -104.9903 }, radius: 50000.0 } },
+  });
+  return places;
+}
+
+/** A `places` row for a Google result. One photo only: the site never shows more than one stored image. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function googlePlaceToRow(p: any, categorySlug: string, slug: string, fallbackNeighborhood = "denver-suburbs") {
+  const lat = p.location?.latitude ?? null;
+  const lng = p.location?.longitude ?? null;
+  return {
+    place_id: p.id as string,
+    neighborhood_slug: resolveNeighborhood(lat, lng, fallbackNeighborhood) ?? fallbackNeighborhood,
+    category_slug: categorySlug,
+    name: (p.displayName?.text ?? "") as string,
+    slug,
+    address: p.formattedAddress ?? null,
+    phone: p.nationalPhoneNumber ?? null,
+    website: p.websiteUri ?? null,
+    lat,
+    lng,
+    rating: p.rating ?? null,
+    review_count: p.userRatingCount ?? null,
+    price_level: p.priceLevel
+      ? ["PRICE_LEVEL_FREE", "PRICE_LEVEL_INEXPENSIVE", "PRICE_LEVEL_MODERATE", "PRICE_LEVEL_EXPENSIVE", "PRICE_LEVEL_VERY_EXPENSIVE"].indexOf(p.priceLevel)
+      : null,
+    hours: p.regularOpeningHours
+      ? { openNow: p.regularOpeningHours.openNow, weekdayDescriptions: p.regularOpeningHours.weekdayDescriptions }
+      : null,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    photos: p.photos?.slice(0, 1).map((ph: any) => ({ name: ph.name })) ?? null,
+    types: p.types ?? null,
+    cached_at: new Date().toISOString(),
+  };
+}
+
+export { slugify };
+
 // For each place_id that already has at least one photo in photo_cache, return its
 // current `photos` array so a refresh can carry it forward instead of replacing it.
 async function getPreservedPhotos(placeIds: string[]): Promise<Map<string, GooglePhoto[]>> {

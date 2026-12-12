@@ -8,7 +8,8 @@ export const maxDuration = 300;
 // Safe to call repeatedly: each video is matched once (places_matched_at) and
 // each take written once, so a run with nothing to do finishes in a second.
 //
-// Runs every 10 minutes from vercel.json. (An earlier version had each run
+// Runs every 2 hours from vercel.json (was every 10 minutes during the
+// archive backfill, which is done; new videos arrive once a day). (An earlier version had each run
 // call the next one; Vercel's loop protection stopped that after four hops.)
 // Responds immediately and does the work after the response.
 export async function GET(request: Request) {

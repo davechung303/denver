@@ -4,7 +4,7 @@ import { rewriteArticles } from "@/lib/articleRewrite";
 
 export const maxDuration = 300;
 
-// Every 10 minutes: rewrite articles flagged with articles.rewrite_mode from
+// Every 6 hours (was every 10 minutes during the backfill): rewrite articles flagged with articles.rewrite_mode from
 // their transcripts (see src/lib/articleRewrite.ts). With nothing flagged it
 // exits in a second. Responds immediately and works after the response.
 export async function GET(request: Request) {
